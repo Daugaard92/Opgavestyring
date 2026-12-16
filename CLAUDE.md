@@ -1,0 +1,18 @@
+# Opgavestyring
+
+Mathias' personlige opgavestyring. Én fil, `index.html`, uden byggetrin og uden afhængigheder ud over Google Fonts. Al tekst og alle kommentarer er på dansk.
+
+- **Online:** GitHub Pages fra `main` (rod) på https://daugaard92.github.io/Opgavestyring/. `.nojekyll` får Pages til at servere filerne, som de er.
+- **Claude-udgave:** samme fil er udgivet som artifact på claude.ai (https://claude.ai/artifact/ABEwdkPkVmxYjcAfbij6MX, capabilities `db`, `user`, `downloads`). Ret `index.html` her og udgiv den samme fil begge steder. Siden skal derfor overholde artifact-reglerne: intet `alert`/`confirm`/`prompt`, `localStorage` i `try/catch`, scripts kun inline (Googles login-script hentes kun uden for Claude).
+- **Visninger** (hash-ruter): `#idag`, `#tavle` (At gøre / I gang / Venter), `#liste`, `#kalender`, `#arkiv`, `#statistik`.
+- **Opgave:** `{ id, title, cat, prio 1–3, due 'ÅÅÅÅ-MM-DD', est, spent (timer), notes, status todo|doing|wait|done, created, done, updated, subs [{id,t,d}], rec d|wd|w|2w|m|q, who, star, timer (starttid), log [{ts,a}] }`. `KEYS`/`clean()` styrer, hvad der gemmes.
+- **Lager:**
+  - `localStorage`: `opgaver.v1` (alle opgaver), `opgaver.del` (slettede: id → tid), `opgaver.ui` (filtre).
+  - I artifacten: `claude.use('db')` under `data/users/<id>/`, ét dokument pr. opgave.
+  - Uden for Claude: Google Drive via `GD`-modulet (Google Identity Services, token-model, scope `drive.appdata`, filen `opgaver.json` = `{ v, app, tasks, del }` i appDataFolder). Fletning pr. opgave efter `updated`; slettede huskes 90 dage. Token i `opgaver.gtok`, fil-id i `opgaver.gfile`. Klient-id'et er det samme som i Bokseprogram (Google-projektet godkender origin `https://daugaard92.github.io`); vil Mathias have sit eget navn på login-skærmen, skal der laves et nyt OAuth-klient-id og skiftes ind i `CLIENT`.
+- **Hurtig indtastning** (`parse()`): `#kategori`, `!høj/!lav`, `i dag/i morgen/fredag/næste uge/20/12/+3`, `2t/30m`, `@person` (status Venter), `hver uge/måned/hverdage/kvartalsvis`, `*` (fokus).
+- `privatliv.html` og `vilkaar.html` er de sider, Googles samtykkeskærm linker til.
+
+## Test
+
+Playwright mod `http://localhost:8080` (kør `python3 -m http.server 8080` i mappen). Googles login og Drive-API'et efterlignes med `context.route` (`accounts.google.com/gsi/client` og `googleapis.com/drive|upload`), og to browserkontekster viser, at oprettelse og sletning følger med mellem enheder. Kør også siden fra `file://` for at se, at den virker uden net og uden Claude.
