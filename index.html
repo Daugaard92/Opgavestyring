@@ -331,6 +331,64 @@ details.data summary{cursor:pointer;font-weight:600;min-height:32px}
 .help dd{margin:0;color:var(--mut)}
 kbd{font:600 12px Inter;background:var(--card2);border-radius:5px;padding:2px 7px;border:1px solid var(--line)}
 .helpbtn{position:fixed;right:16px;bottom:16px;z-index:10;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);box-shadow:var(--sh);font-weight:700;color:var(--mut)}
+/* ---------- stor timer på hele skærmen ---------- */
+.tpill{cursor:pointer}
+.focus{position:fixed;inset:0;z-index:28;display:flex;flex-direction:column;color:#eaf5fd;background:radial-gradient(1100px 700px at 50% 42%,#134472 0%,#0b1d33 55%,#060e1a 100%);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s,background .6s;overflow:auto;overscroll-behavior:contain}
+.focus.on{opacity:1;visibility:visible}
+.focus.paused{background:radial-gradient(1100px 700px at 50% 42%,#2b3644 0%,#151c26 60%,#0a0e14 100%)}
+.focus::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(500px 340px at 50% 46%,#4fb3e833,transparent 70%);animation:fxbreathe 4s ease-in-out infinite}
+.focus.paused::before{animation:none;opacity:0}
+@keyframes fxbreathe{50%{opacity:.35;transform:scale(1.08)}}
+.fx-top{position:relative;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(16px,3vw,32px);gap:12px}
+.fx-live{display:flex;align-items:center;gap:10px;font:600 14px Inter,sans-serif;letter-spacing:.02em;color:#bfe3f7}
+.fx-live i{width:10px;height:10px;border-radius:50%;background:var(--or);animation:fxpulse 1.6s infinite}
+.paused .fx-live i{background:#93a7bc;animation:none}
+@keyframes fxpulse{0%{box-shadow:0 0 0 0 #ff7a1a99}70%,100%{box-shadow:0 0 0 12px #ff7a1a00}}
+.fx-tb{display:flex;gap:8px}
+.fx-x{background:#ffffff14;border:1px solid #ffffff26;color:inherit;border-radius:99px;min-height:40px;padding:0 14px;font:600 13px Inter,sans-serif;display:flex;align-items:center;gap:6px;cursor:pointer}
+.fx-x:hover{background:#ffffff26}
+.fx-x .i,.fx-btns .i{width:18px;height:18px}
+.fx-main{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 20px 24px;text-align:center;gap:clamp(10px,2vh,20px)}
+.fx-meta{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;font-size:13px}
+.fx-meta span{background:#ffffff14;border-radius:99px;padding:4px 12px;color:#cfe6f5;display:inline-flex;align-items:center;gap:5px}
+.fx-meta .i{width:14px;height:14px}
+.fx-meta .p3{background:var(--or);color:#10223a;font-weight:600}
+.fx-meta .late{background:#ff7a1a33;color:#ffb37d}
+.fx-title{font:600 clamp(22px,3.6vw,40px)/1.15 Outfit,sans-serif;max-width:900px;margin:0;color:#fff;overflow-wrap:anywhere}
+.fx-ring{position:relative;width:min(84vw,48vh,520px);aspect-ratio:1;display:grid;place-items:center;flex:none}
+.fx-ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
+.fx-ring circle{fill:none}
+.fx-ring .bg{stroke:#ffffff12;stroke-width:2.4}
+.fx-ring .sec{stroke:var(--sky);stroke-width:2.4;stroke-linecap:round;filter:drop-shadow(0 0 3px #4fb3e8)}
+.fx-ring .sec.mv{transition:stroke-dashoffset 1s linear}
+.fx-ring .eb{stroke:#ffffff0d;stroke-width:1.2}
+.fx-ring .est{stroke:var(--or);stroke-width:1.2;stroke-linecap:round;transition:stroke-dashoffset .6s}
+.paused .fx-ring .sec{stroke:#93a7bc;filter:none}
+.fx-in{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px}
+.fx-lbl{font:600 12px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#7fb5d8}
+.fx-clock{font:600 clamp(54px,min(13vw,12.5vh),164px)/1 Outfit,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.02em;color:#fff;text-shadow:0 0 40px #4fb3e866}
+.paused .fx-clock{color:#d5dee8;text-shadow:none}
+.fx-sub{font:500 clamp(13px,1.6vw,16px) Inter,sans-serif;color:#9fc3dc;font-variant-numeric:tabular-nums}
+.fx-est{font:500 clamp(12px,1.4vw,14px) Inter,sans-serif;color:#ffb37d;max-width:80%}
+.fx-est:empty{display:none}
+.fx-est.over{color:#ff9a4d;font-weight:600}
+.fx-subs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;width:min(540px,86vw);text-align:left;max-height:min(150px,17vh);overflow:auto}
+.fx-subs label{display:flex;gap:10px;align-items:center;background:#ffffff0d;border-radius:10px;padding:9px 12px;cursor:pointer;font-size:15px}
+.fx-subs label:hover{background:#ffffff18}
+.fx-subs input{width:18px;height:18px;accent-color:var(--sky);margin:0;flex:none}
+.fx-subs .d span{text-decoration:line-through;opacity:.55}
+.fx-btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.fx-btns button{min-height:54px;min-width:150px;padding:0 26px;border-radius:99px;border:0;font:600 16px Inter,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;transition:transform .15s,box-shadow .2s}
+.fx-btns button:hover{box-shadow:0 6px 24px #0006}
+.fx-btns button:active{transform:scale(.96)}
+.fx-pause{background:#fff;color:#10223a}
+.paused .fx-pause{background:var(--sky);color:#10223a}
+.fx-done{background:var(--or);color:#10223a}
+.fx-keys{font-size:12px;color:#6f93ad}
+.fx-keys kbd{font:600 11px Inter,sans-serif;border:1px solid #ffffff2e;border-radius:5px;padding:1px 6px;margin:0 2px}
+@media(max-height:640px){.fx-ring{width:min(70vw,50vh)}.fx-subs,.fx-keys{display:none}}
+@media(max-width:640px){.fx-keys{display:none}.fx-x b{display:none}}
+@media(prefers-reduced-motion:reduce){.fx-live i,.focus::before{animation:none}.fx-ring .sec.mv{transition:none}}
 </style>
 </head>
 <body>
@@ -489,6 +547,19 @@ kbd{font:600 12px Inter;background:var(--card2);border-radius:5px;padding:2px 7p
   <dl><dt>#Budget</dt><dd>Kategori (brug _ for mellemrum: #Power_BI)</dd><dt>!høj  !lav</dt><dd>Prioritet (også !1, !2, !3)</dd><dt>i dag, i morgen, fredag, næste uge, 20/12, +3</dt><dd>Deadline</dd><dt>2t  1,5t  30m</dt><dd>Estimeret tid</dd><dt>@Lene</dt><dd>Venter på en person (status Venter)</dd><dt>hver uge, hver måned, hverdage, kvartalsvis</dt><dd>Gentagelse – næste opgave oprettes, når du fuldfører</dd><dt>*</dt><dd>Fokus i dag</dd></dl>
   <div class="btns" style="justify-content:flex-end"><button class="btn" type="button" id="h-close">Luk</button></div>
 </div></div>
+<div class="focus" id="focus" role="dialog" aria-modal="true" aria-labelledby="fx-title">
+  <div class="fx-top"><div class="fx-live"><i></i><span id="fx-state">Tidtagning kører</span></div>
+    <div class="fx-tb"><button class="fx-x" id="fx-fs" type="button" title="Brug hele skærmen"><svg class="i" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><b>Fuld skærm</b></button><button class="fx-x" id="fx-close" type="button" title="Luk (Esc). Tiden kører videre"><svg class="i" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg><b id="fx-cl">Minimér</b></button></div></div>
+  <div class="fx-main">
+    <div class="fx-meta" id="fx-meta"></div>
+    <h2 class="fx-title" id="fx-title"></h2>
+    <div class="fx-ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="bg" cx="50" cy="50" r="48"/><circle class="sec" id="fx-sec" cx="50" cy="50" r="48"/><circle class="eb" id="fx-eb" cx="50" cy="50" r="44.6"/><circle class="est" id="fx-arc" cx="50" cy="50" r="44.6"/></svg>
+      <div class="fx-in"><div class="fx-lbl">Brugt på opgaven</div><div class="fx-clock" id="fx-clock" role="timer" aria-live="off">0:00:00</div><div class="fx-sub" id="fx-sub"></div><div class="fx-est" id="fx-est"></div></div></div>
+    <ul class="fx-subs" id="fx-subs"></ul>
+    <div class="fx-btns"><button class="fx-pause" id="fx-pause" type="button"></button><button class="fx-done" id="fx-done" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Fuldført</button></div>
+    <div class="fx-keys"><kbd>Mellemrum</kbd> pause/fortsæt · <kbd>Esc</kbd> minimér – tiden kører videre</div>
+  </div>
+</div>
 <button class="helpbtn" id="helpbtn" type="button" aria-label="Genveje og hjælp">?</button>
 <div class="syncp" id="syncp" role="dialog" aria-modal="true" aria-labelledby="sp-h"><div>
   <h2 id="sp-h">Synkronisering</h2>
@@ -1085,7 +1156,7 @@ function burst(el){
 }
 
 /* ---------- handlinger ---------- */
-function stopTimer(t){if(!t.timer)return t;const h=(Date.now()-t.timer)/36e5;return{...t,timer:null,spent:Math.round(((Number(t.spent)||0)+h)*100)/100,log:logIt(t,'Tid registreret: '+fmtDur(h*36e5))}}
+function stopTimer(t){if(!t.timer)return t;const h=(Date.now()-t.timer)/36e5;return{...t,timer:null,spent:Math.round(((Number(t.spent)||0)+h)*1e4)/1e4,log:logIt(t,'Tid registreret: '+fmtDur(h*36e5))}}
 function complete(t){
   const prev={...t};let x=stopTimer(t);
   x={...x,status:'done',done:Date.now(),star:false,log:logIt(x,'Fuldført')};
@@ -1110,9 +1181,10 @@ function act(a,id,el){
 }
 function toggleTimer(id){
   const t=tasks.get(id);if(!t)return;
-  if(t.timer){put(stopTimer(t));toast('Tid gemt på opgaven');return}
+  if(t.timer){put(stopTimer(t));if(!fxId)toast('Tid gemt på opgaven');return}
   all().filter(x=>x.timer&&x.id!==id).forEach(x=>{const y=stopTimer(x);tasks.set(y.id,y);write(y.id)});
   put({...t,timer:Date.now(),status:stOf(t)==='todo'?'doing':stOf(t)},'Tidtagning startet');
+  openFocus(id);
 }
 const fmtDur=ms=>{const s=Math.max(0,Math.floor(ms/1000));return Math.floor(s/3600)+':'+pad(Math.floor(s%3600/60))+':'+pad(s%60)};
 let tick=null;
@@ -1120,10 +1192,67 @@ function renderTimer(){
   const r=all().find(t=>t.timer);
   $('#tpill').classList.toggle('on',!!r);
   if(r){$('#tp-t').textContent=r.title;$('#tp-stop').dataset.id=r.id}
-  if(r&&!tick)tick=setInterval(()=>{const r2=all().find(t=>t.timer);if(!r2){clearInterval(tick);tick=null;return}$('#tp-c').textContent=fmtDur(Date.now()-r2.timer);if(dId===r2.id)drawClock()},1000);
+  if(r&&!tick)tick=setInterval(()=>{const r2=all().find(t=>t.timer);if(!r2){clearInterval(tick);tick=null;return}$('#tp-c').textContent=fmtDur(Date.now()-r2.timer);if(dId===r2.id)drawClock();if(fxId)drawFocus();docTitle(r2)},1000);
   if(r)$('#tp-c').textContent=fmtDur(Date.now()-r.timer);
+  docTitle(r);drawFocus(true);
 }
 $('#tp-stop').addEventListener('click',e=>toggleTimer(e.currentTarget.dataset.id));
+$('#tpill').addEventListener('click',e=>{if(!e.target.closest('#tp-stop'))openFocus($('#tp-stop').dataset.id)});
+$('#tpill').title='Vis stor timer';
+
+/* ---------- stor timer på hele skærmen ---------- */
+let fxId=null,wl=null;
+const T0=document.title,FX_C=2*Math.PI*48,FX_E=2*Math.PI*44.6;
+$('#fx-sec').style.strokeDasharray=FX_C;$('#fx-arc').style.strokeDasharray=FX_E;
+function docTitle(r){try{document.title=r?fmtDur(Date.now()-r.timer)+' · '+r.title:T0}catch(e){}}
+function openFocus(id){
+  if(!tasks.get(id))return;
+  const was=fxId;fxId=id;drawFocus(true);
+  if(was)return;
+  $('#focus').classList.add('on');lockWake();
+  setTimeout(()=>{if(fxId)$('#fx-pause').focus()},60);
+}
+function closeFocus(){
+  if(!fxId)return;fxId=null;$('#focus').classList.remove('on');relWake();
+  try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}
+}
+function drawFocus(full){
+  if(!fxId)return;
+  const t=tasks.get(fxId);if(!t||stOf(t)==='done'){closeFocus();return}
+  const run=!!t.timer,now=Date.now(),h=spentNow(t);
+  $('#fx-clock').textContent=fmtDur(h*36e5);
+  $('#fx-sub').textContent=run?'Denne gang '+fmtDur(now-t.timer):'På pause';
+  // sekundviseren går én omgang i minuttet
+  const sec=$('#fx-sec'),ss=run?Math.floor((now-t.timer)/1000)%60:60;
+  sec.classList.toggle('mv',run&&ss>0&&!full);
+  sec.style.strokeDashoffset=FX_C*(1-(run?ss:60)/60);
+  // estimatet vises som en orange bue indenfor
+  const est=Number(t.est)||0;
+  $('#fx-arc').style.display=$('#fx-eb').style.display=est?'':'none';
+  if(est)$('#fx-arc').style.strokeDashoffset=FX_E*(1-Math.min(1,h/est));
+  const E=$('#fx-est');E.classList.toggle('over',est>0&&h>est);
+  E.textContent=est?(h>est?fmtH(h-est)+' over estimatet på '+fmtH(est):fmtH(est-h)+' tilbage af '+fmtH(est)):'';
+  if(!full)return;
+  $('#focus').classList.toggle('paused',!run);
+  $('#fx-state').textContent=run?'Tidtagning kører':'Tidtagning på pause';
+  $('#fx-cl').textContent=run?'Minimér':'Luk';
+  $('#fx-title').textContent=t.title;
+  const late=t.due&&pd(t.due)<new Date(new Date().toDateString());
+  $('#fx-meta').innerHTML=[t.cat?`<span>${esc(t.cat)}</span>`:'',`<span class="${t.prio==3?'p3':''}">${svg('<path d="M5 21V4h11l-2 4 2 4H5"/>')}${PR[t.prio||2]} prioritet</span>`,t.due?`<span class="${late?'late':''}">${ic.cal}${late?'Overskredet · ':''}${fmtD(pd(t.due))}</span>`:''].join('');
+  const sb=t.subs||[];
+  $('#fx-subs').innerHTML=sb.map(x=>`<li><label class="${x.d?'d':''}"><input type="checkbox" data-s="${esc(x.id)}"${x.d?' checked':''}><span>${esc(x.t)}</span></label></li>`).join('');
+  $('#fx-pause').innerHTML=run?svg('<path d="M8 5v14M16 5v14"/>')+'Pause':ic.play+'Fortsæt';
+}
+async function lockWake(){try{if(!wl&&navigator.wakeLock){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}}catch(e){wl=null}}
+function relWake(){try{if(wl)wl.release()}catch(e){}wl=null}
+document.addEventListener('visibilitychange',()=>{if(fxId&&document.visibilityState==='visible')lockWake()});
+$('#fx-close').addEventListener('click',closeFocus);
+$('#fx-pause').addEventListener('click',()=>{if(fxId)toggleTimer(fxId)});
+$('#fx-done').addEventListener('click',e=>{const t=tasks.get(fxId);if(!t)return;burst(e.currentTarget);closeFocus();complete(t)});
+$('#fx-subs').addEventListener('change',e=>{const id=e.target.dataset.s,t=tasks.get(fxId);if(!id||!t)return;put({...t,subs:(t.subs||[]).map(x=>x.id===id?{...x,d:e.target.checked}:x)})});
+const fsOk=()=>{try{return !!(document.fullscreenEnabled&&document.documentElement.requestFullscreen)}catch(e){return false}};
+$('#fx-fs').hidden=!fsOk();
+$('#fx-fs').addEventListener('click',()=>{try{if(document.fullscreenElement)document.exitFullscreen();else $('#focus').requestFullscreen().catch(()=>{})}catch(e){}});
 
 document.addEventListener('click',e=>{
   const go=e.target.closest('[data-go]');if(go){location.hash=go.dataset.go;return}
@@ -1168,6 +1297,7 @@ $('#bulk-pr').addEventListener('change',e=>{const p=Number(e.target.value);if(!p
 /* tastatur */
 addEventListener('keydown',e=>{
   const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+  if(fxId){if(e.key==='Escape'){e.preventDefault();closeFocus()}else if(e.key===' '&&!typing&&!/BUTTON|LABEL/.test(document.activeElement.tagName)){e.preventDefault();toggleTimer(fxId)}return}
   if(e.key==='Escape'){if($('#syncp').classList.contains('on'))return syncPanel(false);if($('#help').classList.contains('on'))return showHelp(false);if(dId)return closeD()}
   if(typing||e.ctrlKey||e.metaKey||e.altKey||dId||$('#help').classList.contains('on'))return;
   if(e.key==='n'||e.key==='N'){e.preventDefault();$('#qa').focus();scrollTo({top:0})}
@@ -1248,8 +1378,8 @@ $('#d-who').addEventListener('input',e=>patch({who:e.target.value.trim()}));
 $('#d-notes').addEventListener('input',e=>patch({notes:e.target.value}));
 $('#d-est').addEventListener('input',e=>patch({est:Number(e.target.value)||undefined}));
 const parseH=v=>{v=String(v).trim().replace(/\s?(t|timer|h)$/i,'');if(!v)return 0;const m=v.match(/^(\d+):(\d{1,2})$/);if(m)return +m[1]+ +m[2]/60;const n=parseFloat(v.includes(',')?v.replace(/\./g,'').replace(',','.'):v);return isNaN(n)?null:n};
-$('#d-spent').addEventListener('change',e=>{const h=parseH(e.target.value);if(h===null){toast('Skriv tiden som fx 1,5 eller 1:30');fillDrawer();return}const v=Math.max(0,Math.round(h*100)/100);patch({spent:v||undefined},'Brugt tid rettet til '+fmtH(v),1);fillDrawer(true);drawClock()});
-$('#d-adj').addEventListener('click',e=>{const b=e.target.closest('[data-adj]');if(!b)return;const t=tasks.get(dId);if(!t)return;const d=Number(b.dataset.adj),old=Number(t.spent)||0;const v=d===0?0:Math.max(0,Math.round((old+d)*100)/100);if(v===old)return;patch({spent:v||undefined},d===0?'Brugt tid nulstillet':(d>0?'+':'−')+fmtH(Math.abs(d))+' registreret',1);fillDrawer();toast('Brugt tid: '+fmtH(v),()=>{if(tasks.get(t.id)){dId===t.id?patch({spent:old||undefined},null,1):put({...tasks.get(t.id),spent:old||undefined});if(dId===t.id)fillDrawer()}})});
+$('#d-spent').addEventListener('change',e=>{const h=parseH(e.target.value);if(h===null){toast('Skriv tiden som fx 1,5 eller 1:30');fillDrawer();return}const v=Math.max(0,Math.round(h*1e4)/1e4);patch({spent:v||undefined},'Brugt tid rettet til '+fmtH(v),1);fillDrawer(true);drawClock()});
+$('#d-adj').addEventListener('click',e=>{const b=e.target.closest('[data-adj]');if(!b)return;const t=tasks.get(dId);if(!t)return;const d=Number(b.dataset.adj),old=Number(t.spent)||0;const v=d===0?0:Math.max(0,Math.round((old+d)*1e4)/1e4);if(v===old)return;patch({spent:v||undefined},d===0?'Brugt tid nulstillet':(d>0?'+':'−')+fmtH(Math.abs(d))+' registreret',1);fillDrawer();toast('Brugt tid: '+fmtH(v),()=>{if(tasks.get(t.id)){dId===t.id?patch({spent:old||undefined},null,1):put({...tasks.get(t.id),spent:old||undefined});if(dId===t.id)fillDrawer()}})});
 const fmtH=h=>{const m=Math.round(h*60);return m<60?m+' min':Math.floor(m/60)+' t'+(m%60?' '+m%60+' min':'')};
 $('#d-due').addEventListener('change',e=>patch({due:e.target.value},e.target.value?'Deadline sat til '+fmtD(pd(e.target.value)):'Deadline fjernet',1));
 $('#d-rec').addEventListener('change',e=>patch({rec:e.target.value},e.target.value?'Gentages: '+RECL[e.target.value].toLowerCase():'Gentagelse fjernet',1));
