@@ -332,6 +332,63 @@ details.data summary{cursor:pointer;font-weight:600;min-height:32px}
 .help dd{margin:0;color:var(--mut)}
 kbd{font:600 12px Inter;background:var(--card2);border-radius:5px;padding:2px 7px;border:1px solid var(--line)}
 .helpbtn{position:fixed;right:16px;bottom:16px;z-index:10;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);box-shadow:var(--sh);font-weight:700;color:var(--mut)}
+/* ---------- gantt ---------- */
+.gtools h2{margin-right:auto}
+.gz{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.gz button{border:0;background:none;padding:0 14px;min-height:38px;font-weight:600;font-size:14px;color:var(--ink)}
+.gz button.on{background:var(--ink);color:var(--bg)}
+.gtools select{min-height:38px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);color:var(--ink)}
+.gchk{display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer}
+.gantt{--lw:300px;position:relative;overflow:auto;max-height:calc(100vh - 150px);border:1px solid var(--line);border-radius:14px;background:var(--card);overscroll-behavior-x:contain}
+.gt{position:relative;min-width:100%}
+.g-row{display:flex;min-height:44px;border-bottom:1px solid var(--line)}
+.g-l{position:sticky;left:0;z-index:3;flex:none;width:var(--lw);padding:6px 12px;display:flex;align-items:center;gap:9px;background:var(--bg);border-right:1px solid var(--line);cursor:pointer;min-width:0}
+.g-l .tt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500;font-size:14px}
+.g-l small{flex:none;color:var(--mut);font-size:12px;font-variant-numeric:tabular-nums}
+.g-l:hover .tt{color:var(--skyd)}
+.g-l .dot{width:10px;height:10px;border-radius:50%;flex:none;border:2px solid var(--mut)}
+.g-l .dot.p2{border-color:var(--sky)}.g-l .dot.p3{background:var(--or);border-color:var(--or)}
+.g-row.isdone .g-l .tt{text-decoration:line-through;color:var(--mut)}
+.g-tr{position:relative;flex:1}
+.g-head{position:sticky;top:0;z-index:5;min-height:0;background:var(--bg);border-bottom:1px solid var(--line)}
+.g-head .g-l{z-index:6;font-weight:600;font-size:13px;color:var(--mut);cursor:default;align-items:flex-end;padding-bottom:8px}
+.g-sc{position:relative;flex:1;height:72px;overflow:clip}
+.g-m,.g-d{position:absolute;white-space:nowrap;font-size:12px;color:var(--mut)}
+.g-m{top:4px;font-weight:600;color:var(--ink);text-transform:capitalize;border-left:1px solid var(--line);height:66px}
+.g-m span{position:sticky;left:var(--lw);padding:0 6px;display:inline-block}
+.g-d{top:46px;text-align:center;font-variant-numeric:tabular-nums;line-height:1.15}
+.g-d.we{opacity:.55}.g-d.td{color:var(--or);font-weight:700}
+.g-grp{background:var(--card2);min-height:34px}
+.g-grp .g-l{background:var(--card2);font-weight:600;font-size:13px;cursor:default}
+.g-grp .g-l small{margin-left:auto}
+:root[data-theme=dark] .g-grp .g-l{background:#132c4b}
+.g-bg{position:absolute;inset:0;pointer-events:none}
+.g-today{position:absolute;top:0;bottom:0;width:2px;background:var(--or);z-index:0;pointer-events:none;box-shadow:0 0 12px #ff7a1a88}
+.g-tdl{position:absolute;top:24px;transform:translateX(-50%);z-index:1;background:var(--or);color:#10223a;font-size:11px;font-weight:700;padding:1px 6px;border-radius:99px;width:max-content}
+.gbar{position:absolute;top:9px;height:26px;border-radius:8px;display:flex;align-items:center;overflow:hidden;cursor:grab;touch-action:none;user-select:none;box-shadow:0 2px 8px #0003;transition:box-shadow .2s,filter .2s;z-index:1}
+.gbar:hover{filter:brightness(1.08);box-shadow:0 0 0 2px #4fb3e866,0 4px 14px #0004}
+.gbar.mv{cursor:grabbing;box-shadow:0 0 0 2px var(--sky),0 8px 24px #0005;z-index:4;transition:none}
+.gbar .pg{position:absolute;left:0;top:0;bottom:0;background:#ffffff38}
+.gbar span{position:relative;padding:0 9px;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.gbar .h{position:absolute;top:0;bottom:0;width:9px;cursor:ew-resize;z-index:2}
+.gbar .h.l{left:0}.gbar .h.r{right:0}
+.gbar .h::after{content:"";position:absolute;top:7px;bottom:7px;left:3px;width:3px;border-radius:2px;background:#fff8;opacity:0;transition:opacity .2s}
+.gbar:hover .h::after{opacity:1}
+.s-todo{background:#7f9ab5;color:#0b1d33}.s-doing{background:var(--sky);color:#0b1d33}.s-wait{background:#f2b46d;color:#3a2200}.s-done{background:#3ecf8e;color:#063b24}
+.gbar.hp{outline:2px solid var(--or);outline-offset:1px}
+.gbar.open{-webkit-mask-image:linear-gradient(90deg,#000 55%,#0000);mask-image:linear-gradient(90deg,#000 55%,#0000)}
+.gbar.isdone{opacity:.7}
+.glate{position:absolute;top:15px;height:14px;border-radius:0 7px 7px 0;background:repeating-linear-gradient(135deg,#ff7a1acc 0 6px,#ff7a1a44 6px 12px);pointer-events:none}
+.gdia{position:absolute;top:15px;width:12px;height:12px;transform:translateX(-50%) rotate(45deg);background:var(--ink);border-radius:2px;pointer-events:none}
+.gtip{position:fixed;z-index:35;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12px;font-weight:600;padding:4px 9px;border-radius:8px;white-space:nowrap;transform:translate(-50%,-130%)}
+.glegend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:13px;color:var(--mut)}
+.glegend span{display:flex;align-items:center;gap:6px}
+.glegend i{display:inline-block;width:22px;height:10px;border-radius:4px}
+.glegend i.late{background:repeating-linear-gradient(135deg,#ff7a1acc 0 4px,#ff7a1a44 4px 8px)}
+.glegend i.open{background:linear-gradient(90deg,#7f9ab5,#7f9ab500)}
+.glegend i.hp{outline:2px solid var(--or);background:transparent}
+.gempty{padding:40px 20px;text-align:center;color:var(--mut)}
+@media(max-width:760px){.gantt{--lw:150px;max-height:none}.g-l small{display:none}.gtools h2{width:100%}}
 /* ---------- mørkt tema (samme udtryk som den store timer) ---------- */
 :root[data-theme=dark]{--bg:#0b1d33;--ink:#eaf5fd;--mut:#93b1c9;--band:transparent;--bandink:#eaf5fd;--skyd:#6cc4f2;--card:#ffffff0b;--card2:#ffffff17;--line:#ffffff1a;--ord:#ff9a4d;--sh:0 1px 2px #0006,0 10px 28px #0005}
 :root[data-theme=dark] body{background:#060e1a radial-gradient(1500px 950px at 50% -12%,#14487a 0%,#0b1d33 46%,#060e1a 100%) fixed}
@@ -453,6 +510,7 @@ kbd{font:600 12px Inter;background:var(--card2);border-radius:5px;padding:2px 7p
       <a href="#tavle" data-v="tavle">Tavle <em id="n-act">0</em></a>
       <a href="#liste" data-v="liste">Liste</a>
       <a href="#kalender" data-v="kalender">Kalender</a>
+      <a href="#gantt" data-v="gantt">Gantt</a>
       <a href="#arkiv" data-v="arkiv">Arkiv <em id="n-arc">0</em></a>
       <a href="#statistik" data-v="statistik">Statistik</a>
     </nav>
@@ -493,6 +551,17 @@ kbd{font:600 12px Inter;background:var(--card2);border-radius:5px;padding:2px 7p
     <div class="calh"><h2 id="cal-t"></h2><button class="btn ghost sm" id="cal-p" type="button" aria-label="Forrige måned"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button class="btn ghost sm" id="cal-0" type="button">I dag</button><button class="btn ghost sm" id="cal-n" type="button" aria-label="Næste måned"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>
     <div class="cal" id="cal"></div>
     <p class="st-sub" style="margin-top:10px;font-size:14px">Klik på en dag for at oprette en opgave med den deadline · træk en opgave til en anden dag for at flytte den.</p>
+  </section>
+
+  <section class="view" id="v-gantt">
+    <div class="calh gtools"><h2>Gantt</h2>
+      <div class="gz" id="g-zoom" role="group" aria-label="Zoom"><button type="button" data-z="d">Dage</button><button type="button" data-z="w">Uger</button><button type="button" data-z="m">Måneder</button></div>
+      <select id="g-grp" aria-label="Gruppering"><option value="cat">Gruppér efter kategori</option><option value="status">Gruppér efter status</option><option value="prio">Gruppér efter prioritet</option><option value="">Ingen gruppering</option></select>
+      <label class="gchk"><input type="checkbox" class="cb" id="g-done">Vis fuldførte</label>
+      <button class="btn ghost sm" id="g-today" type="button">I dag</button></div>
+    <div class="gantt" id="g-chart"></div>
+    <div class="glegend"><span><i class="s-todo"></i>At gøre</span><span><i class="s-doing"></i>I gang</span><span><i class="s-wait"></i>Venter</span><span><i class="s-done"></i>Fuldført</span><span><i class="late"></i>Overskredet</span><span><i class="open"></i>Uden deadline</span><span><i class="hp"></i>Høj prioritet</span></div>
+    <p class="st-sub" id="g-sub" style="font-size:14px"></p>
   </section>
 
   <section class="view" id="v-arkiv">
@@ -547,8 +616,9 @@ kbd{font:600 12px Inter;background:var(--card2);border-radius:5px;padding:2px 7p
       <label><input type="radio" name="dp" value="1">Lav</label><label><input type="radio" name="dp" value="2">Mellem</label><label><input type="radio" name="dp" value="3">Høj</label>
     </div></div>
     <div class="g2">
-      <div class="fld"><label for="d-cat">Kategori</label><input id="d-cat" list="cats" maxlength="40"></div>
+      <div class="fld"><label for="d-start">Start</label><input id="d-start" type="date"></div>
       <div class="fld"><label for="d-due">Deadline</label><input id="d-due" type="date"></div>
+      <div class="fld"><label for="d-cat">Kategori</label><input id="d-cat" list="cats" maxlength="40"></div>
       <div class="fld"><label for="d-rec">Gentages</label><select id="d-rec"><option value="">Aldrig</option><option value="d">Hver dag</option><option value="wd">Hverdage</option><option value="w">Hver uge</option><option value="2w">Hver 2. uge</option><option value="m">Hver måned</option><option value="q">Hvert kvartal</option></select></div>
       <div class="fld"><label for="d-who">Venter på</label><input id="d-who" maxlength="60" placeholder="Person eller afdeling"></div>
       <div class="fld"><label for="d-est">Estimat (timer)</label><input id="d-est" type="number" min="0" step="0.5" inputmode="decimal"></div>
@@ -571,7 +641,7 @@ kbd{font:600 12px Inter;background:var(--card2);border-radius:5px;padding:2px 7p
 <div class="help" id="help" role="dialog" aria-modal="true" aria-labelledby="h-h"><div>
   <h2 id="h-h">Genveje og hurtig indtastning</h2>
   <h3>Tastatur</h3>
-  <dl><dt><kbd>N</kbd></dt><dd>Ny opgave</dd><dt><kbd>/</kbd></dt><dd>Søg</dd><dt><kbd>1</kbd>–<kbd>6</kbd></dt><dd>Skift visning: I dag, Tavle, Liste, Kalender, Arkiv, Statistik</dd><dt><kbd>Shift</kbd>+<kbd>Enter</kbd></dt><dd>Tilføj og åbn detaljer</dd><dt><kbd>Esc</kbd></dt><dd>Luk panel</dd><dt><kbd>?</kbd></dt><dd>Denne hjælp</dd></dl>
+  <dl><dt><kbd>N</kbd></dt><dd>Ny opgave</dd><dt><kbd>/</kbd></dt><dd>Søg</dd><dt><kbd>1</kbd>–<kbd>7</kbd></dt><dd>Skift visning: I dag, Tavle, Liste, Kalender, Arkiv, Statistik</dd><dt><kbd>Shift</kbd>+<kbd>Enter</kbd></dt><dd>Tilføj og åbn detaljer</dd><dt><kbd>Esc</kbd></dt><dd>Luk panel</dd><dt><kbd>?</kbd></dt><dd>Denne hjælp</dd></dl>
   <h3>Skriv det hele på én linje</h3>
   <dl><dt>#Budget</dt><dd>Kategori (brug _ for mellemrum: #Power_BI)</dd><dt>!høj  !lav</dt><dd>Prioritet (også !1, !2, !3)</dd><dt>i dag, i morgen, fredag, næste uge, 20/12, +3</dt><dd>Deadline</dd><dt>2t  1,5t  30m</dt><dd>Estimeret tid</dd><dt>@Lene</dt><dd>Venter på en person (status Venter)</dd><dt>hver uge, hver måned, hverdage, kvartalsvis</dt><dd>Gentagelse – næste opgave oprettes, når du fuldfører</dd><dt>*</dt><dd>Fokus i dag</dd></dl>
   <div class="btns" style="justify-content:flex-end"><button class="btn" type="button" id="h-close">Luk</button></div>
@@ -640,7 +710,7 @@ const CK='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 let tasks=new Map();
 const fresh=new Set();
 const LSU='opgaver.ui';
-let ui={q:'',cat:'',prio:'',sort:'prio',aq:'',acat:'',aper:'all',lk:'due',ld:1,calM:null};
+let ui={q:'',cat:'',prio:'',sort:'prio',aq:'',acat:'',aper:'all',lk:'due',ld:1,calM:null,gz:'w',ggrp:'cat',gdone:false};
 try{Object.assign(ui,JSON.parse(localStorage.getItem(LSU)||'{}'),{q:'',aq:''})}catch(e){}
 const saveUi=()=>{try{localStorage.setItem(LSU,JSON.stringify(ui))}catch(e){}};
 const sel=new Set();
@@ -652,7 +722,7 @@ function lsSave(){try{localStorage.setItem(LS,JSON.stringify([...tasks.values()]
 lsRead().forEach(t=>t&&t.id&&tasks.set(t.id,t));
 let col=null, dbWaiting=false;
 const pend=new Set(), wq={};
-const KEYS=['id','title','cat','prio','due','est','spent','notes','status','created','done','sample','subs','rec','who','star','timer','log','updated'];
+const KEYS=['id','title','cat','prio','start','due','est','spent','notes','status','created','done','sample','subs','rec','who','star','timer','log','updated'];
 let DEL={};try{DEL=JSON.parse(localStorage.getItem('opgaver.del')||'{}')||{}}catch(e){}
 const saveDel=()=>{try{localStorage.setItem('opgaver.del',JSON.stringify(DEL))}catch(e){}};
 function clean(t){const o={};for(const k of KEYS){const v=t[k];if(v===undefined||v===null||v===''||v===false)continue;if(Array.isArray(v)&&!v.length)continue;o[k]=v}return o}
@@ -939,11 +1009,11 @@ function render(){
   $('#n-today').textContent=focusList().length;
   $('#cats').innerHTML=cats().map(c=>`<option value="${esc(c)}">`).join('');
   const v=view();
-  $('#filters').style.display=['idag','tavle','liste','kalender'].includes(v)&&tasks.size?'':'none';
+  $('#filters').style.display=['idag','tavle','liste','kalender','gantt'].includes(v)&&tasks.size?'':'none';
   renderFilters();
   const hasSample=all().some(t=>t.sample);
   $('#samplebar').innerHTML=hasSample?`<div class="banner"><span>Du ser eksempeldata, så du kan prøve programmet af.</span><button type="button" id="rmsample">Fjern eksempler</button></div>`:'';
-  ({idag:renderToday,tavle:renderBoard,liste:renderList,kalender:renderCal,arkiv:renderArchive,statistik:renderStats})[v]();
+  ({idag:renderToday,tavle:renderBoard,liste:renderList,kalender:renderCal,gantt:renderGantt,arkiv:renderArchive,statistik:renderStats})[v]();
   renderTimer();
   fresh.clear();
 }
@@ -1159,11 +1229,12 @@ function renderStats(){
 }
 
 /* ---------- visninger ---------- */
-const V=['idag','tavle','liste','kalender','arkiv','statistik'];
+const V=['idag','tavle','liste','kalender','gantt','arkiv','statistik'];
 function view(){const h=location.hash.slice(1);if(h==='aktive')return'tavle';return V.includes(h)?h:'tavle'}
 function route(){
   const v=view();
   $$('nav a').forEach(a=>a.classList.toggle('act',a.dataset.v===v));
+  {const n=$('#nav'),x=n.querySelector('a.act');if(x&&(x.offsetLeft<n.scrollLeft||x.offsetLeft+x.offsetWidth>n.scrollLeft+n.clientWidth))n.scrollLeft=x.offsetLeft-16}
   V.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
   render();
 }
@@ -1306,6 +1377,125 @@ $('#aq').addEventListener('input',e=>{ui.aq=e.target.value;renderArchive()});
 $('#acat').addEventListener('change',e=>{ui.acat=e.target.value;saveUi();renderArchive()});
 $('#aper').addEventListener('change',e=>{ui.aper=e.target.value;saveUi();renderArchive()});
 $('#repw').addEventListener('change',()=>{$('#report').textContent=weekReport(Number($('#repw').value))});
+/* ---------- gantt ---------- */
+const GZ={d:40,w:16,m:5};
+let gScroll=null,gToToday=true;
+function gSpan(t){
+  // start: egen startdato, ellers oprettelsesdagen; slut: deadline, fuldført-dag eller åben
+  const st=stOf(t),now=day0(new Date());
+  let s=t.start?pd(t.start):day0(new Date(t.created||Date.now())),e=null,open=false;
+  if(t.due)e=pd(t.due);
+  if(st==='done'&&t.done){const dn=day0(new Date(t.done));if(!e||!t.start)e=e&&e<dn?e:dn;if(dn<s)s=dn}
+  if(!e){open=true;const n=Math.max(1,Math.ceil((Number(t.est)||0)/6));e=addD(s<now?now:s,n+2)}
+  if(e<s){if(t.start)e=s;else s=e}
+  return{s,e,open};
+}
+function gProg(t){
+  if(stOf(t)==='done')return 1;
+  const est=Number(t.est)||0;if(est)return Math.min(1,spentNow(t)/est);
+  const sb=t.subs||[];return sb.length?sb.filter(x=>x.d).length/sb.length:0;
+}
+function gTasks(){
+  const q=ui.q.trim().toLowerCase();
+  const l=filtered();
+  if(ui.gdone)doneL().forEach(t=>{if((!ui.cat||t.cat===ui.cat)&&(!ui.prio||(t.prio||2)==ui.prio)&&(!q||t.title.toLowerCase().includes(q)))l.push(t)});
+  return l;
+}
+function renderGantt(){
+  const G=$('#g-chart'),dw=GZ[ui.gz]||16,now=day0(new Date());
+  $$('#g-zoom button').forEach(b=>b.classList.toggle('on',b.dataset.z===ui.gz));
+  $('#g-grp').value=ui.ggrp;$('#g-done').checked=!!ui.gdone;
+  if(G.firstChild&&!gToToday)gScroll=G.scrollLeft;
+  const L=gTasks().map(t=>({t,...gSpan(t)}));
+  if(!L.length){G.innerHTML=`<div class="gempty">${tasks.size?'Ingen opgaver matcher filtrene.':'Ingen opgaver endnu. Opret en opgave med en deadline, så vises den her.'}</div>`;$('#g-sub').textContent='';return}
+  // tidsrum: fra mandagen før den tidligste start til tre uger efter den seneste slutdato
+  let a=L.reduce((m,x)=>x.s<m?x.s:m,addD(now,-7)),b=L.reduce((m,x)=>x.e>m?x.e:m,now);
+  if(a<addD(now,-400))a=addD(now,-400);if(b>addD(now,730))b=addD(now,730);
+  a=wk(a);b=addD(wk(addD(b,21)),6);
+  const N=dd(b,a)+1,W=N*dw,X=d=>dd(d,a)*dw;
+  // skala: måneder øverst, dage/uger nederst
+  const tx=X(now)+dw/2;
+  let sc=`<b class="g-tdl" style="left:${tx}px">I dag</b>`;
+  for(let d=new Date(a.getFullYear(),a.getMonth(),1);d<=b;d=new Date(d.getFullYear(),d.getMonth()+1,1)){
+    const x=Math.max(0,X(d)),x2=Math.min(W,X(new Date(d.getFullYear(),d.getMonth()+1,1)));sc+=`<div class="g-m" style="left:${x}px;width:${x2-x}px"><span>${ui.gz==='m'?MS[d.getMonth()]:MON[d.getMonth()]}${d.getMonth()===0||x===0?' '+d.getFullYear():''}</span></div>`;
+  }
+  for(let i=0;i<N;i++){const d=addD(a,i),we=d.getDay()%6===0,td=+d===+now;
+    if(ui.gz==='d')sc+=`<div class="g-d${we?' we':''}${td?' td':''}" style="left:${i*dw}px;width:${dw}px">${['s','m','t','o','t','f','l'][d.getDay()]}<br>${d.getDate()}</div>`;
+    else if(ui.gz==='w'&&d.getDay()===1)sc+=`<div class="g-d" style="left:${i*dw+3}px">uge ${isoW(d)}</div>`;
+  }
+  // baggrund: weekender og linjer pr. uge (dage) eller måned
+  const dark=document.documentElement.dataset.theme==='dark',we=dark?'#ffffff08':'#10223a08',ln=dark?'#ffffff12':'#10223a14';
+  const bg=`repeating-linear-gradient(90deg,transparent 0 ${5*dw}px,${we} ${5*dw}px ${7*dw}px),repeating-linear-gradient(90deg,${ln} 0 1px,transparent 1px ${(ui.gz==='m'?7:ui.gz==='w'?7:1)*dw}px)`;
+  // grupper
+  const SO={doing:0,todo:1,wait:2,done:3},key={cat:x=>x.t.cat||'Uden kategori',status:x=>STL[stOf(x.t)],prio:x=>PR[x.t.prio||2]+' prioritet','':()=>''}[ui.ggrp]||(()=>'');
+  L.sort((p,q)=>(SO[stOf(p.t)]===3)-(SO[stOf(q.t)]===3)||p.s-q.s||p.e-q.e);
+  const groups=new Map();L.forEach(x=>{const k=key(x);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(x)});
+  let ks=[...groups.keys()];
+  if(ui.ggrp==='status')ks.sort((p,q)=>Object.values(STL).indexOf(p)-Object.values(STL).indexOf(q));
+  else if(ui.ggrp==='prio'){const o=['Høj','Mellem','Lav'];ks.sort((p,q)=>o.indexOf(p.split(' ')[0])-o.indexOf(q.split(' ')[0]))}
+  else ks.sort((p,q)=>(p==='Uden kategori')-(q==='Uden kategori')||p.localeCompare(q,'da'));
+  let rows='';
+  ks.forEach(k=>{
+    const g=groups.get(k),hh=g.reduce((s,x)=>s+(Number(x.t.est)||0),0);
+    if(ui.ggrp)rows+=`<div class="g-row g-grp"><div class="g-l">${esc(k)}<small>${opg(g.length)}${hh?' · '+num(hh,1)+' t':''}</small></div><div class="g-tr"></div></div>`;
+    g.forEach(({t,s,e,open})=>{
+      const st=stOf(t),late=isOver(t),x=X(s),w=Math.max(dw,(dd(e,s)+1)*dw),pr=gProg(t);
+      const lbl=`${fmtD(s)} – ${open?'ingen deadline':fmtD(e)}`;
+      rows+=`<div class="g-row${st==='done'?' isdone':''}" data-id="${esc(t.id)}"><div class="g-l" data-open="${esc(t.id)}" title="${esc(t.title)}"><i class="dot p${t.prio||2}"></i><span class="tt">${esc(t.title)}</span><small>${t.due?fmtD(pd(t.due)):''}</small></div><div class="g-tr">`
+      +(late?`<div class="glate" style="left:${x+w}px;width:${Math.max(0,X(now)-x-w+dw)}px"></div>`:'')
+      +`<div class="gbar s-${st}${t.prio==3?' hp':''}${open?' open':''}${st==='done'?' isdone':''}" data-id="${esc(t.id)}" style="left:${x}px;width:${w}px" title="${esc(t.title)} · ${lbl}${pr?' · '+Math.round(pr*100)+' %':''}"><i class="pg" style="width:${Math.round(pr*100)}%"></i><b class="h l" data-h="l"></b><span>${w>70?esc(t.title):''}</span><b class="h r" data-h="r"></b></div></div></div>`;
+    });
+  });
+    G.innerHTML=`<div class="gt" style="width:calc(var(--lw) + ${W}px)"><div class="g-row g-head"><div class="g-l">Opgave</div><div class="g-sc" style="width:${W}px">${sc}</div></div><div class="g-body" style="position:relative">${rows}<div class="g-today" style="left:calc(var(--lw) + ${tx}px)"></div></div></div>`;
+  $$('#g-chart .g-tr').forEach(el=>{el.style.width=W+'px';el.style.flex='none';el.style.backgroundImage=bg});
+  G.dataset.a=ymd(a);G.dataset.dw=dw;
+  const lw=G.querySelector('.g-l').offsetWidth;
+  if(gToToday||gScroll===null)G.scrollLeft=Math.max(0,tx-(G.clientWidth-lw)*.3);else G.scrollLeft=gScroll;
+  gToToday=false;
+  const nl=L.filter(x=>x.open&&stOf(x.t)!=='done').length,ov=L.filter(x=>isOver(x.t)).length;
+  $('#g-sub').textContent=`${opg(L.length)} vist${ov?' · '+ov+' overskredet':''}${nl?' · '+nl+' uden deadline (sat til estimat fra start)':''} · Træk en bjælke for at flytte opgaven, træk i enderne for at ændre start og deadline, klik for at åbne den.`;
+}
+$('#g-zoom').addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(!b)return;ui.gz=b.dataset.z;saveUi();gToToday=true;renderGantt()});
+$('#g-grp').addEventListener('change',e=>{ui.ggrp=e.target.value;saveUi();renderGantt()});
+$('#g-done').addEventListener('change',e=>{ui.gdone=e.target.checked;saveUi();renderGantt()});
+$('#g-today').addEventListener('click',()=>{gToToday=true;renderGantt()});
+$('#g-chart').addEventListener('click',e=>{const l=e.target.closest('[data-open]');if(l)openD(l.dataset.open)});
+// træk i bjælkerne: flyt hele opgaven eller ret start/deadline
+let GD0=null;
+$('#g-chart').addEventListener('pointerdown',e=>{
+  const bar=e.target.closest('.gbar');if(!bar||e.button>0)return;
+  const t=tasks.get(bar.dataset.id);if(!t)return;
+  e.preventDefault();bar.setPointerCapture(e.pointerId);
+  const sp=gSpan(t);
+  GD0={bar,t,mode:e.target.dataset.h||'m',x0:e.clientX,l0:parseFloat(bar.style.left),w0:parseFloat(bar.style.width),dw:Number($('#g-chart').dataset.dw),sp,dn:0,tip:null};
+});
+$('#g-chart').addEventListener('pointermove',e=>{
+  if(!GD0)return;const g=GD0,n=Math.round((e.clientX-g.x0)/g.dw);
+  if(!g.dn&&Math.abs(e.clientX-g.x0)<4)return;
+  g.bar.classList.add('mv');g.dn=n;g.moved=true;
+  let s=g.sp.s,en=g.sp.e;
+  if(g.mode==='m'){s=addD(s,n);en=addD(en,n)}else if(g.mode==='l'){s=addD(s,n);if(s>en)s=en}else{en=addD(en,n);if(en<s)en=s}
+  g.ns=s;g.ne=en;
+  g.bar.style.left=(g.l0+dd(s,g.sp.s)*g.dw)+'px';g.bar.style.width=Math.max(g.dw,(dd(en,s)+1)*g.dw)+'px';
+  if(!g.tip){g.tip=document.createElement('div');g.tip.className='gtip';document.body.appendChild(g.tip)}
+  g.tip.textContent=g.mode==='r'?'Deadline '+fmtD(en):g.mode==='l'?'Start '+fmtD(s):fmtD(s)+' – '+fmtD(en);
+  g.tip.style.left=e.clientX+'px';g.tip.style.top=g.bar.getBoundingClientRect().top+'px';
+});
+const gEnd=e=>{
+  if(!GD0)return;const g=GD0;GD0=null;if(g.tip)g.tip.remove();
+  if(!g.moved){openD(g.t.id);return}
+  if(e.type==='pointercancel'||!g.ns){renderGantt();return}
+  const t=tasks.get(g.t.id);if(!t)return;const prev={...t};
+  const ch={};
+  if(g.mode!=='r'&&+g.ns!==+g.sp.s)ch.start=ymd(g.ns);
+  if(g.mode!=='l'&&+g.ne!==+g.sp.e&&!(g.sp.open&&g.mode==='m'))ch.due=ymd(g.ne);
+  if(!Object.keys(ch).length){renderGantt();return}
+  const msg=g.mode==='r'?'Deadline sat til '+fmtD(g.ne):g.mode==='l'?'Start sat til '+fmtD(g.ns):'Flyttet til '+fmtD(g.ns)+(ch.due?' – '+fmtD(g.ne):'');
+  put({...t,...ch},msg);toast(msg,()=>put(prev));
+};
+$('#g-chart').addEventListener('pointerup',gEnd);
+$('#g-chart').addEventListener('pointercancel',gEnd);
+
 const calMove=n=>{const m=pd(ui.calM||ymd(new Date()));ui.calM=ymd(new Date(m.getFullYear(),m.getMonth()+n,1));saveUi();renderCal()};
 $('#cal-p').addEventListener('click',()=>calMove(-1));$('#cal-n').addEventListener('click',()=>calMove(1));
 $('#cal-0').addEventListener('click',()=>{ui.calM=null;renderCal()});
@@ -1332,7 +1522,7 @@ addEventListener('keydown',e=>{
   if(e.key==='n'||e.key==='N'){e.preventDefault();$('#qa').focus();scrollTo({top:0})}
   else if(e.key==='/'){e.preventDefault();if(['arkiv'].includes(view()))$('#aq').focus();else{if(view()==='statistik')location.hash='tavle';setTimeout(()=>$('#q').focus(),30)}}
   else if(e.key==='?'){showHelp(true)}
-  else if(/^[1-6]$/.test(e.key)){location.hash=V[Number(e.key)-1]}
+  else if(/^[1-7]$/.test(e.key)){location.hash=V[Number(e.key)-1]}
 });
 const showHelp=on=>{$('#help').classList.toggle('on',on);if(on)$('#h-close').focus()};
 $('#helpbtn').addEventListener('click',()=>showHelp(true));
@@ -1373,7 +1563,7 @@ function autoH(){const t=$('#d-title');t.style.height='auto';t.style.height=t.sc
 function fillDrawer(soft){
   const t=tasks.get(dId);if(!t){closeD();return}
   const a=document.activeElement,set=(sel,v)=>{const el=$(sel);if(soft&&a===el)return;el.value=v??''};
-  set('#d-title',t.title);set('#d-cat',t.cat);set('#d-due',t.due);set('#d-rec',t.rec||'');set('#d-who',t.who);set('#d-est',t.est||'');set('#d-spent',t.spent?num(t.spent,2):'');set('#d-notes',t.notes);
+  set('#d-title',t.title);set('#d-cat',t.cat);set('#d-due',t.due);set('#d-start',t.start);set('#d-rec',t.rec||'');set('#d-who',t.who);set('#d-est',t.est||'');set('#d-spent',t.spent?num(t.spent,2):'');set('#d-notes',t.notes);
   set('#d-done',t.done?ymd(new Date(t.done)):'');
   $$('[name=ds]').forEach(r=>r.checked=r.value===stOf(t));
   $$('[name=dp]').forEach(r=>r.checked=Number(r.value)===(t.prio||2));
@@ -1415,6 +1605,7 @@ const parseH=v=>{v=String(v).trim().replace(/\s?(t|timer|h)$/i,'');if(!v)return 
 $('#d-spent').addEventListener('change',e=>{const h=parseH(e.target.value);if(h===null){toast('Skriv tiden som fx 1,5 eller 1:30');fillDrawer();return}const v=Math.max(0,Math.round(h*1e4)/1e4);patch({spent:v||undefined},'Brugt tid rettet til '+fmtH(v),1);fillDrawer(true);drawClock()});
 $('#d-adj').addEventListener('click',e=>{const b=e.target.closest('[data-adj]');if(!b)return;const t=tasks.get(dId);if(!t)return;const d=Number(b.dataset.adj),old=Number(t.spent)||0;const v=d===0?0:Math.max(0,Math.round((old+d)*1e4)/1e4);if(v===old)return;patch({spent:v||undefined},d===0?'Brugt tid nulstillet':(d>0?'+':'−')+fmtH(Math.abs(d))+' registreret',1);fillDrawer();toast('Brugt tid: '+fmtH(v),()=>{if(tasks.get(t.id)){dId===t.id?patch({spent:old||undefined},null,1):put({...tasks.get(t.id),spent:old||undefined});if(dId===t.id)fillDrawer()}})});
 const fmtH=h=>{const m=Math.round(h*60);return m<60?m+' min':Math.floor(m/60)+' t'+(m%60?' '+m%60+' min':'')};
+$('#d-start').addEventListener('change',e=>patch({start:e.target.value},e.target.value?'Start sat til '+fmtD(pd(e.target.value)):'Startdato fjernet',1));
 $('#d-due').addEventListener('change',e=>patch({due:e.target.value},e.target.value?'Deadline sat til '+fmtD(pd(e.target.value)):'Deadline fjernet',1));
 $('#d-rec').addEventListener('change',e=>patch({rec:e.target.value},e.target.value?'Gentages: '+RECL[e.target.value].toLowerCase():'Gentagelse fjernet',1));
 $('#d-done').addEventListener('change',e=>{const t=tasks.get(dId);if(!e.target.value||!t)return;const old=t.done?new Date(t.done):new Date(),d=pd(e.target.value);d.setHours(old.getHours(),old.getMinutes());patch({done:+d},null,1)});
